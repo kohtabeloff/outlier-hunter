@@ -1,0 +1,28 @@
+{
+  "ниша": "пример",
+  "название": "Пример: шахматы — каналы, которые живут шортсами",
+  "порог_lift": 1.8,
+  "порог_дней": 14,
+  "источники": [
+    {
+      "платформа": "youtube",
+      "аккаунт": "https://www.youtube.com/@GothamChess",
+      "тип": "shorts"
+    },
+    {
+      "платформа": "youtube",
+      "аккаунт": "https://www.youtube.com/@BotezLive",
+      "тип": "shorts"
+    },
+    {
+      "платформа": "youtube",
+      "аккаунт": "https://www.youtube.com/@GMHikaru",
+      "тип": "shorts"
+    },
+    {
+      "платформа": "youtube",
+      "аккаунт": "https://www.youtube.com/@agadmator",
+      "тип": "shorts"
+    }
+  ]
+}
