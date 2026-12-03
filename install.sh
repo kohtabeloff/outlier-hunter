@@ -58,6 +58,11 @@ esac
 install_skill() {
   local dir="$1" name="$2"
   mkdir -p "$dir"
+  if [[ -d "$dir/competitor-outliers" ]]; then
+    local bak="$dir/competitor-outliers.bak-$(date +%Y%m%d-%H%M%S)"
+    cp -R "$dir/competitor-outliers" "$bak"
+    echo ">> $name: прежняя версия скилла сохранена в $(basename "$bak")"
+  fi
   rm -rf "$dir/competitor-outliers"
   cp -R "$HERE/skills/competitor-outliers" "$dir/competitor-outliers"
   # подставляем настоящий путь к репозиторию, чтобы агенту не пришлось его искать
