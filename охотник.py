@@ -16,6 +16,7 @@
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -504,23 +505,30 @@ def собрать_отчёт(ниша, конфиг, результаты, ба
 # ---------------------------------------------------------------- проверка
 
 def проверить():
+    код = 0
     токен = os.environ.get("IG_ACCESS_TOKEN")
     if not токен:
-        print("✗ IG_ACCESS_TOKEN не задан в .env")
-        return 1
-    try:
-        ig_id = ig_пользователь_аккаунта(токен)
-        print(f"✓ Instagram: бизнес-аккаунт найден (IG user id {ig_id})")
-        данные = запрос_json(f"{GRAPH}/{ig_id}?fields=username,followers_count"
-                              f"&access_token={urllib.parse.quote(токен)}")
-        print(f"  Аккаунт для запросов: @{данные.get('username')} "
-              f"({число(данные.get('followers_count'))} подписчиков)")
-    except Exception as e:
-        print(f"✗ Instagram: {e}")
-        return 1
-    print("✓ yt-dlp:", subprocess.run(["yt-dlp", "--version"], capture_output=True,
-                                      text=True).stdout.strip())
-    return 0
+        print("• Instagram: токен не задан — пропускаю (он нужен только для Instagram-источников)")
+    else:
+        try:
+            ig_id = ig_пользователь_аккаунта(токен)
+            print(f"✓ Instagram: бизнес-аккаунт найден (IG user id {ig_id})")
+            данные = запрос_json(f"{GRAPH}/{ig_id}?fields=username,followers_count"
+                                  f"&access_token={urllib.parse.quote(токен)}")
+            print(f"  Аккаунт для запросов: @{данные.get('username')} "
+                  f"({число(данные.get('followers_count'))} подписчиков)")
+        except Exception as e:
+            print(f"✗ Instagram: {e}")
+            код = 1
+
+    путь = shutil.which("yt-dlp")
+    if путь:
+        print(f"✓ yt-dlp найден: {путь}")
+    else:
+        print("✗ yt-dlp не найден")
+        print("  Поставь: brew install yt-dlp  или  pip3 install -U yt-dlp")
+        код = 1
+    return код
 
 
 # ---------------------------------------------------------------- главное
