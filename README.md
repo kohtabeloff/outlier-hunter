@@ -47,9 +47,9 @@ cd ~/outlier-hunter
 ./install.sh both     # или явно
 ```
 
-`install.sh` проверит `python3` и `yt-dlp`, создаст `.env` из образца и положит скилл
-`competitor-outliers` в `~/.claude/skills` и/или `~/.codex/skills`. После установки перезапусти
-агента.
+`install.sh` проверит `python3` и `yt-dlp`, создаст `.env` из образца, поставит скилл `watch`
+для разбора видео и положит скилл `competitor-outliers` в `~/.claude/skills` и/или
+`~/.codex/skills`. После установки перезапусти агента.
 
 Скилл можно не ставить: хватит сказать агенту «движок лежит в ~/outlier-hunter, запусти
 `python3 охотник.py <ниша>` и разбери залёты».

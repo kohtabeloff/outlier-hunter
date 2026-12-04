@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Установщик «Охотника»: зависимости + скилл для Claude Code и/или Codex.
+# Установщик «Охотника»: зависимости, движок, watch и скилл для Claude Code / Codex.
 #
 # Использование:
 #   ./install.sh            — автоопределение (ставит туда, где найден Claude/Codex)
@@ -37,7 +37,7 @@ if [[ ! -f "$HERE/.env" ]]; then
   echo ">> Создан .env из образца. Токен Instagram нужен только для Instagram-источников."
 fi
 
-# --- 3. Скилл для агента ---------------------------------------------------
+# --- 3. Куда ставить скиллы ------------------------------------------------
 TARGET="${1:-auto}"
 do_claude=false; do_codex=false
 case "$TARGET" in
@@ -55,6 +55,25 @@ case "$TARGET" in
   *) echo "ОШИБКА: неизвестный аргумент '$TARGET' (claude|codex|both)"; exit 1 ;;
 esac
 
+# --- 4. watch (разбор видео: субтитры, кадры, транскрипт) -------------------
+WATCH_DIR="${WATCH_DIR:-$HOME/claude-watch}"
+if [[ -f "$WATCH_DIR/watch/process.sh" ]]; then
+  echo ">> watch уже на месте: $WATCH_DIR"
+elif command -v git >/dev/null 2>&1; then
+  echo ">> Скачиваю watch в $WATCH_DIR"
+  git clone --depth 1 https://github.com/kohtabeloff/claude-watch.git "$WATCH_DIR" || true
+fi
+
+if [[ -f "$WATCH_DIR/install.sh" ]]; then
+  echo ">> Ставлю watch: ffmpeg, скилл (может занять пару минут)"
+  WATCH_TARGET=""
+  [[ "$TARGET" != "auto" ]] && WATCH_TARGET="$TARGET"
+  bash "$WATCH_DIR/install.sh" ${WATCH_TARGET:+"$WATCH_TARGET"} \
+    || echo "!! watch поставлен не полностью — смотри вывод выше"
+fi
+command -v ffmpeg >/dev/null 2>&1 || echo "!! Нет ffmpeg — кадры из видео не нарежутся. Поставь: brew install ffmpeg"
+
+# --- 5. Скилл «Охотника» ---------------------------------------------------
 install_skill() {
   local dir="$1" name="$2"
   mkdir -p "$dir"
